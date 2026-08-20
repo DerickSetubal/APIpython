@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel simples para organizar tarefas.">
+  <title>Ritmo | Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Ritmo, início">
+        <span class="brand-mark">R</span>
+        <span>ritmo</span>
+      </a>
+      <div class="connection"><span class="status-dot"></span> API conectada</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">painel pessoal <span></span> <time id="today"></time></p>
+          <h1>O que precisa<br><em>acontecer hoje?</em></h1>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>progresso do dia</span><strong id="progress-value">0%</strong></div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Resumo das tarefas">
+        <div class="stat-item"><span class="stat-number" id="total-count">0</span><span class="stat-label">total</span></div>
+        <div class="stat-item accent"><span class="stat-number" id="pending-count">0</span><span class="stat-label">em aberto</span></div>
+        <div class="stat-item"><span class="stat-number" id="done-count">0</span><span class="stat-label">concluídas</span></div>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">seu fluxo</p>
+            <h2>Lista de tarefas</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar tarefas">
+            <button class="filter active" data-filter="all">todas</button>
+            <button class="filter" data-filter="pending">abertas</button>
+            <button class="filter" data-filter="done">feitas</button>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon">+</span>
+          <h3>Nada por aqui ainda</h3>
+          <p>Comece adicionando uma tarefa ao seu dia.</p>
+        </div>
+      </section>
+
+      <section class="add-panel">
+        <div class="add-copy"><span class="plus">+</span><div><p class="kicker">nova tarefa</p><h2>Coloque uma ideia em movimento.</h2></div></div>
+        <form id="task-form">
+          <label class="sr-only" for="title">Título da tarefa</label>
+          <input id="title" name="titulo" type="text" maxlength="200" placeholder="Ex.: revisar proposta do projeto" required>
+          <label class="sr-only" for="description">Descrição da tarefa</label>
+          <input id="description" name="descricao" type="text" placeholder="detalhes (opcional)">
+          <button class="submit-button" type="submit">Adicionar <span>↗</span></button>
+        </form>
+      </section>
+    </main>
+    <footer><span>ritmo / 2026</span><span>feito para manter o foco</span></footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

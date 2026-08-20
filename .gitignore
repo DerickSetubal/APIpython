@@ -1,0 +1,6 @@
+apiPython/venv/
+apiPython/__pycache__/
+apiPython/.pytest_cache/
+apiPython/instance/
+instance/
+*.py[cod]
